@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Todo App</title>
+</head>
+<body>
+
+<h2>Todo List</h2>
+
+<!-- Flash message -->
+<div th:if="${message}">
+    <p th:text="${message}" style="color: green;"></p>
+</div>
+
+<!-- FORM -->
+<form th:action="@{/todos/save}" th:object="${todo}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <div>
+        Nội dung:
+        <input type="text" th:field="*{content}"/>
+        <span th:errors="*{content}" style="color:red"></span>
+    </div>
+
+    <div>
+        Due Date:
+        <input type="date" th:field="*{dueDate}"/>
+        <span th:errors="*{dueDate}" style="color:red"></span>
+    </div>
+
+    <div>
+        Status:
+        <input type="text" th:field="*{status}"/>
+    </div>
+
+    <div>
+        Priority:
+        <input type="text" th:field="*{priority}"/>
+    </div>
+
+    <button type="submit">Lưu</button>
+</form>
+
+<hr>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Content</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="t : ${todos}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.content}"></td>
+        <td th:text="${t.dueDate}"></td>
+        <td th:text="${t.status}"></td>
+        <td th:text="${t.priority}"></td>
+
+        <td>
+            <a th:href="@{/todos/edit/{id}(id=${t.id})}">Sửa</a>
+            <a th:href="@{/todos/delete/{id}(id=${t.id})}"
+               onclick="return confirm('Bạn có chắc muốn xóa?')">
+                Xóa
+            </a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
